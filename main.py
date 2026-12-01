@@ -23,6 +23,8 @@ def main() -> None:
     text = REVIEW.strip()
     if not text:
         raise ValueError("review must not be empty")
+    if "\n" in text or "\r" in text:
+        raise ValueError("review must be a single line")
     if len(text) > 159:
         raise ValueError(f"review is {len(text)} characters, gate allows at most 159")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "output")
